@@ -62,6 +62,7 @@ claudia/
 │   ├── pay-tech-debt/
 │   ├── resolve-pr-conflicts/
 │   ├── review-pr/
+│   ├── signal-over-slop/
 │   └── walkthrough/
 └── sync.sh                     # Pull the named ~/.claude files into this repo
 ```
@@ -99,8 +100,9 @@ Invoke any of these with `/skill-name` in a Claude Code session.
 | `pay-tech-debt` | Measures debt in a scope you name — a path, a PR, a commit range, a subsystem — then pays one item with the tests green on both sides and no behaviour change. |
 | `resolve-pr-conflicts` | Summarizes merge conflicts, resolves the obvious ones automatically, and asks about the ambiguous ones. |
 | `humanizer` | Rewrites text that reads as machine-generated, based on Wikipedia's "Signs of AI writing." Third-party, MIT licensed. `open-pr` and `review-pr` both run their drafts through it before anything reaches GitHub, so it isn't optional. |
+| `signal-over-slop` | Drafts or rewrites answers, instructions, emails, docs and interface copy so the first line does the job and nothing is filler. Third-party, MIT licensed, from [vitormanita/signal-over-slop](https://github.com/vitormanita/signal-over-slop). |
 
-The nine above are everything shared from `~/.claude/skills/`. `sync.sh` publishes only the skills its list names, and its comments name two employer-specific skills, with the reason each is excluded, so a future sync doesn't quietly pick them up if they come back.
+The ten above are everything shared from `~/.claude/skills/`. `sync.sh` publishes only the skills its list names, and its comments name two employer-specific skills, with the reason each is excluded, so a future sync doesn't quietly pick them up if they come back.
 
 ## Subagents
 
