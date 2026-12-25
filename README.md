@@ -42,7 +42,7 @@ claudia/
 
 **`settings.json`** controls Claude Code at runtime: the default model (`opus`), effort level, which tools auto-approve without prompting, hooks, and which plugins are active.
 
-**`statusline-command.sh`** powers the status bar at the bottom of the terminal. It shows the active model name, a color-coded progress bar for context window usage (green → orange → red), and rate limit usage for the 5-hour and 7-day windows. Turns red at 80% so you know when you're about to hit a wall.
+**`statusline-command.sh`** powers the status bar at the bottom of the terminal: model and effort, context used, the 5-hour limit with the time until it resets, and the project and branch. The weekly limit appears only from 50%. Everything stays neutral until 60% (orange) and 80% (red), when context also suggests `/compact`. Needs `jq`.
 
 ### Hooks
 
