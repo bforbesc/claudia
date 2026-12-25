@@ -5,10 +5,17 @@
 sep=$(printf '\037')
 fields=$(jq -r '
   def pct: if . == null then "" else floor end;
+  # "Opus" becomes "Opus 5.6": the version comes from the model id when the name lacks it.
+  def model_name:
+    (.display_name // "Claude") as $name
+    | if $name | test("[0-9]") then $name
+      else ([(.id // "") | capture("claude-[a-z]+-(?<major>[0-9]{1,2})(-(?<minor>[0-9]{1,2}))?(?![0-9])")][0]) as $v
+      | if $v then "\($name) \($v.major)" + (if $v.minor then ".\($v.minor)" else "" end) else $name end
+      end;
   def left: if . == null then "" else [((. - now) / 60 | ceil), 0] | max end;
   [ (.workspace.project_dir // .cwd // "" | split("/") | last // ""),
     (.workspace.current_dir // .cwd // ""),
-    (.model.display_name // "Claude"),
+    (.model // {} | model_name),
     (.effort.level // ""),
     (.context_window.used_percentage | pct),
     (.rate_limits.five_hour.used_percentage | pct),
