@@ -1,0 +1,130 @@
+{
+  "name": "claudia",
+  "owner": {
+    "name": "Bernardo Forbes Costa",
+    "url": "https://github.com/bforbesc"
+  },
+  "description": "Skills I use, linked to their original repositories and pinned to a reviewed commit.",
+  "plugins": [
+    {
+      "name": "product-brainstorming",
+      "description": "A thinking partner that explores, challenges and stress-tests ideas.",
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "product-management/skills/product-brainstorming",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      }
+    },
+    {
+      "name": "grilling",
+      "description": "Questions you about a plan or idea until nothing is left assumed.",
+      "author": {
+        "name": "Matt Pocock"
+      },
+      "homepage": "https://github.com/mattpocock/skills",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/productivity/grilling",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+      }
+    },
+    {
+      "name": "prototype",
+      "description": "Builds throwaway versions to answer a question: several screens to flip between, or a clickable demo.",
+      "author": {
+        "name": "Matt Pocock"
+      },
+      "homepage": "https://github.com/mattpocock/skills",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/engineering/prototype",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+      }
+    },
+    {
+      "name": "to-questionnaire",
+      "description": "Turns a decision you can't make alone into a questionnaire for the person who can.",
+      "author": {
+        "name": "Matt Pocock"
+      },
+      "homepage": "https://github.com/mattpocock/skills",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/productivity/to-questionnaire",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+      }
+    },
+    {
+      "name": "teach",
+      "description": "Teaches a topic over several sessions with short lessons and quizzes.",
+      "author": {
+        "name": "Matt Pocock"
+      },
+      "homepage": "https://github.com/mattpocock/skills",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/productivity/teach",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+      }
+    },
+    {
+      "name": "diagnosing-bugs",
+      "description": "Finds hard bugs by reproducing them before guessing at a cause.",
+      "author": {
+        "name": "Matt Pocock"
+      },
+      "homepage": "https://github.com/mattpocock/skills",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/engineering/diagnosing-bugs",
+        "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
+      }
+    },
+    {
+      "name": "humanizer",
+      "description": "Rewrites AI-sounding text so it sounds like the writer.",
+      "author": {
+        "name": "blader"
+      },
+      "homepage": "https://github.com/blader/humanizer",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/blader/humanizer.git",
+        "path": "skills/humanizer",
+        "sha": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
+      }
+    },
+    {
+      "name": "unslop",
+      "description": "Turns generic, AI-looking UI into a designed interface.",
+      "author": {
+        "name": "Damir Sokolovsky"
+      },
+      "homepage": "https://github.com/heydamir/unslop",
+      "license": "CC-BY-4.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/heydamir/unslop.git",
+        "path": "skills/unslop",
+        "sha": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd"
+      }
+    }
+  ]
+}

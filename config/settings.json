@@ -54,13 +54,27 @@
   },
   "enabledPlugins": {
     "small-business@synced": false,
-    "cowork-plugin-management@synced": false
+    "cowork-plugin-management@synced": false,
+    "product-brainstorming@claudia": true,
+    "grilling@claudia": true,
+    "prototype@claudia": true,
+    "to-questionnaire@claudia": true,
+    "teach@claudia": true,
+    "diagnosing-bugs@claudia": true,
+    "humanizer@claudia": true,
+    "unslop@claudia": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
       "source": {
         "source": "github",
         "repo": "openai/codex-plugin-cc"
+      }
+    },
+    "claudia": {
+      "source": {
+        "source": "github",
+        "repo": "bforbesc/claudia"
       }
     }
   },

@@ -2,7 +2,7 @@
 
 My Claude Code setup. Because even AI needs a good manager.
 
-This is where I keep my config, skills, and plugins. I update it as I go. It's my source of truth, but feel free to steal whatever's useful. Enjoy.
+This is where I keep my config and a curated list of skills. I update it as I go. It's my source of truth, but feel free to steal whatever's useful. Enjoy.
 
 ## The idea
 
@@ -17,32 +17,24 @@ All Claude Code config lives under `~/.claude/`:
 | `~/.claude/CLAUDE.md` | Global instructions loaded at the start of every session |
 | `~/.claude/settings.json` | Model, hooks, permissions, enabled plugins |
 | `~/.claude/statusline-command.sh` | Custom status bar script |
-| `~/.claude/skills/<name>/SKILL.md` | Custom skills, invoked with `/name` |
 | `~/.claude/projects/<path>/memory/MEMORY.md` | Per-project memory index (not published here) |
 
 ## What's in this repo
 
 ```
 claudia/
+├── .claude-plugin/
+│   └── marketplace.json        # Skills, linked to their original repos
 ├── config/
 │   ├── CLAUDE.md               # Global instructions for all projects
 │   ├── settings.json           # Model, hooks, permissions, plugins
 │   └── statusline-command.sh   # Custom status bar script
-├── skills/
-│   ├── diagnosing-bugs/
-│   ├── grilling/
-│   ├── humanizer/
-│   ├── prototype/
-│   ├── sparring/
-│   ├── teach/
-│   ├── to-questionnaire/
-│   └── unslop/
-└── sync.sh                     # Pull the named ~/.claude files into this repo
+└── sync.sh                     # Pull the ~/.claude config into this repo
 ```
 
 ## Config
 
-**`CLAUDE.md`** is the instruction file Claude loads at session start. It's the right place for rules you'd otherwise repeat every conversation. It loads into every session's context, so keep it tight — Anthropic's guidance is under 200 lines, because longer files eat context and get followed less reliably. Mine is about 40: how to work together, what counts as true, how to write, and how to code.
+**`CLAUDE.md`** is the instruction file Claude loads at session start. It's the right place for rules you'd otherwise repeat every conversation. It loads into every session's context, so keep it tight — Anthropic's guidance is under 200 lines, because longer files eat context and get followed less reliably. Mine is about 20: how to work together, what counts as true, how to write, and how to code.
 
 **`settings.json`** controls Claude Code at runtime: the default model (`opus`), effort level, which tools auto-approve without prompting, hooks, and which plugins are active.
 
@@ -60,20 +52,29 @@ Hooks are automated behaviors wired into `settings.json` that fire without Claud
 
 ## Skills
 
-Invoke any of these with `/skill-name` in a Claude Code session.
+I curate, I don't copy. Nothing here is mine: `.claude-plugin/marketplace.json` links each skill to its original repo, where its author maintains it.
 
-| Skill | What it does | Credit |
+| Skill | What it does | Original |
 |-------|-------------|--------|
-| `sparring` | Pressure-tests an idea from the angles that matter, then gives a verdict, the biggest risk and the cheapest test. | Mine |
+| `product-brainstorming` | Thinks an idea through with you: explores, challenges and stress-tests it. | [Anthropic](https://github.com/anthropics/knowledge-work-plugins), Apache 2.0 |
 | `grilling` | Questions you about a plan or idea, round by round, until nothing is left assumed. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
-| `prototype` | Builds throwaway versions to answer a question: several different screens to flip between, or a clickable demo of the logic. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
-| `diagnosing-bugs` | Finds hard bugs by building one fast command that reproduces the problem before guessing at a cause. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
-| `to-questionnaire` | Turns a decision you can't make alone into a questionnaire for the person who can answer it. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
-| `teach` | Teaches a topic over several sessions, with short lessons, quizzes and a record of what you learned. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
-| `humanizer` | Rewrites text that reads as machine-generated so it sounds like the writer. | [blader/humanizer](https://github.com/blader/humanizer), MIT |
-| `unslop` | Turns generic, AI-looking UI into a designed interface. My copy leaves out the story video feature. | [Damir Sokolovsky](https://github.com/heydamir/unslop), CC BY 4.0 |
+| `prototype` | Builds throwaway versions to answer a question: several screens to flip between, or a clickable demo. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
+| `diagnosing-bugs` | Finds hard bugs by reproducing the problem before guessing at a cause. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
+| `to-questionnaire` | Turns a decision you can't make alone into a questionnaire for the person who can. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
+| `teach` | Teaches a topic over several sessions, with short lessons and quizzes. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
+| `humanizer` | Rewrites text that reads as machine-generated so it sounds like the writer. | [blader](https://github.com/blader/humanizer), MIT |
+| `unslop` | Turns generic, AI-looking UI into a designed interface. | [Damir Sokolovsky](https://github.com/heydamir/unslop), CC BY 4.0 |
 
-The credited ones are reviewed copies, not live installs, so an upstream change can't alter my setup unnoticed. Each keeps its license.
+Install all or any of them:
+
+```
+/plugin marketplace add bforbesc/claudia
+/plugin install grilling@claudia
+```
+
+Each link is pinned to a commit I reviewed (`sha`), so nothing changes on my machine until I say so. To update, ask Claude in this repo:
+
+> Check the original repos for updates. Show me what changed in each skill, check it for security, and move the pins I approve.
 
 `config/CLAUDE.md` also borrows ideas from [ponytail](https://github.com/DietrichGebert/ponytail), [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) and [signal-over-slop](https://github.com/vitormanita/signal-over-slop), all MIT.
 
@@ -81,9 +82,7 @@ For code, I use the built-in `/code-review` and `/security-review`.
 
 ## Plugins
 
-Not stored here — the code belongs to the marketplace authors. Install via `/plugins` in Claude Code.
-
-All of them are currently switched off.
+Other than the skills above, all plugins are currently switched off.
 
 ### MCP servers
 
@@ -96,8 +95,8 @@ model served locally by Ollama (`qwen3.5:35b-mlx`, Apple's MLX engine) instead o
 Anthropic API. It auto-starts Ollama if it isn't running and pre-warms the model
 before handing off to `claude`.
 
-It points `CLAUDE_CONFIG_DIR` at `~/.claude-local/`, which symlinks `CLAUDE.md`,
-`skills/`, and `statusline-command.sh` back to `~/.claude/` so both configs share one
+It points `CLAUDE_CONFIG_DIR` at `~/.claude-local/`, which symlinks `CLAUDE.md`
+and `statusline-command.sh` back to `~/.claude/` so both configs share one
 source of truth, with its own `settings.json` (dark theme, low effort — the local
 model is slower) and its own `plugins/` and `projects/`.
 
@@ -110,7 +109,7 @@ model is slower) and its own `plugins/` and `projects/`.
 git add -A && git commit -m "sync config" && git push
 ```
 
-`sync.sh` copies only the skills named in the list at the top of the file, so a new skill stays private until you add it. It also prints anything still tracked here that no longer exists in `~/.claude`, because copying never deletes and a renamed skill would otherwise live on as a file nothing produced. It reports those rather than pruning: removing a file from the repo is a decision, not a side effect of a sync.
+`sync.sh` leaves skills alone, because they live in their original repos.
 
 Not published, on purpose: `~/.claude/projects/*/memory/` and `settings.local.json`.
 
@@ -120,7 +119,6 @@ Not published, on purpose: `~/.claude/projects/*/memory/` and `settings.local.js
 cp config/CLAUDE.md ~/.claude/CLAUDE.md
 cp config/settings.json ~/.claude/settings.json
 cp config/statusline-command.sh ~/.claude/statusline-command.sh && chmod +x ~/.claude/statusline-command.sh
-mkdir -p ~/.claude/skills && cp -r skills/* ~/.claude/skills/
 ```
 
-Plugins aren't included here — reinstall the ones you need from the Claude Code marketplace.
+The skills come with `settings.json`, which lists this repo as a marketplace and switches them on.
