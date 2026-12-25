@@ -29,9 +29,11 @@ claudia/
 │   ├── settings.json           # Model, hooks, permissions, plugins
 │   └── statusline-command.sh   # Custom status bar script
 ├── skills/
+│   ├── diagnosing-bugs/
 │   ├── grilling/
 │   ├── humanizer/
 │   ├── teach/
+│   ├── to-questionnaire/
 │   └── unslop/
 └── sync.sh                     # Pull the named ~/.claude files into this repo
 ```
@@ -61,6 +63,8 @@ Invoke any of these with `/skill-name` in a Claude Code session.
 | Skill | What it does | Credit |
 |-------|-------------|--------|
 | `grilling` | Questions you about a plan or idea, round by round, until nothing is left assumed. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
+| `diagnosing-bugs` | Finds hard bugs by building one fast command that reproduces the problem before guessing at a cause. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
+| `to-questionnaire` | Turns a decision you can't make alone into a questionnaire for the person who can answer it. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
 | `teach` | Teaches a topic over several sessions, with short lessons, quizzes and a record of what you learned. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
 | `humanizer` | Rewrites text that reads as machine-generated so it sounds like the writer. | [blader/humanizer](https://github.com/blader/humanizer), MIT |
 | `unslop` | Turns generic, AI-looking UI into a designed interface. My copy leaves out the story video feature. | [Damir Sokolovsky](https://github.com/heydamir/unslop), CC BY 4.0 |

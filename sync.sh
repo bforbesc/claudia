@@ -7,7 +7,7 @@ CLAUDE="$HOME/.claude"
 
 # Everything this repo publishes is named here. Nothing outside these lists is
 # copied, so a new skill stays private until you add it.
-SKILLS="grilling humanizer teach unslop"
+SKILLS="diagnosing-bugs grilling humanizer teach to-questionnaire unslop"
 # settings.json keeps only plugins from these marketplaces, so a private
 # marketplace never shows up here by name.
 MARKETPLACES="claude-plugins-official openai-codex synced"
