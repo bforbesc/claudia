@@ -28,5 +28,9 @@ Ask first: deleting files, auth, billing, user data, public APIs, infrastructure
 # Writing
 Direct answer first, short bullets, plain human language, simple and clear, and define terms on first use.
 No em dashes, no emoji headers, no tables where a sentence works.
+Decisions: recommendation first, then 2 to 4 options with one-line tradeoffs.
+Instructions: next action first, one action per numbered step, five steps or fewer when possible.
+Errors: the exact failure, the cause, the fix.
+Emails and messages: the request or news first, then the minimum context. Never invent details to fill a gap.
 Use neutral declarative statements, no addressing the reader, no meta-notes about the process.
 End explanations of changes with "Summary: <one sentence to one paragraph>".

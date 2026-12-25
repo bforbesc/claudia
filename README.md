@@ -31,7 +31,6 @@ claudia/
 ├── skills/
 │   ├── grilling/
 │   ├── humanizer/
-│   ├── signal-over-slop/
 │   ├── teach/
 │   └── unslop/
 └── sync.sh                     # Pull the named ~/.claude files into this repo
@@ -39,7 +38,7 @@ claudia/
 
 ## Config
 
-**`CLAUDE.md`** is the instruction file Claude loads at session start. It's the right place for rules you'd otherwise repeat every conversation. It loads into every session's context, so keep it tight — Anthropic's guidance is under 200 lines, because longer files eat context and get followed less reliably. Mine is about 30: think before coding, the smallest change that solves the problem, tests first, where truth lives, and how to write.
+**`CLAUDE.md`** is the instruction file Claude loads at session start. It's the right place for rules you'd otherwise repeat every conversation. It loads into every session's context, so keep it tight — Anthropic's guidance is under 200 lines, because longer files eat context and get followed less reliably. Mine is under 40: think before coding, the smallest change that solves the problem, tests first, where truth lives, and how to write.
 
 **`settings.json`** controls Claude Code at runtime: the default model (`opus`), effort level, which tools auto-approve without prompting, hooks, and which plugins are active.
 
@@ -64,12 +63,11 @@ Invoke any of these with `/skill-name` in a Claude Code session.
 | `grilling` | Questions you about a plan or idea, round by round, until nothing is left assumed. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
 | `teach` | Teaches a topic over several sessions, with short lessons, quizzes and a record of what you learned. | [Matt Pocock](https://github.com/mattpocock/skills), MIT |
 | `humanizer` | Rewrites text that reads as machine-generated so it sounds like the writer. | [blader/humanizer](https://github.com/blader/humanizer), MIT |
-| `signal-over-slop` | Drafts or rewrites text so the first line does the job and nothing is filler. | [vitormanita/signal-over-slop](https://github.com/vitormanita/signal-over-slop), MIT |
 | `unslop` | Turns generic, AI-looking UI into a designed interface. My copy leaves out the story video feature. | [Damir Sokolovsky](https://github.com/heydamir/unslop), CC BY 4.0 |
 
 These are reviewed copies, not live installs, so an upstream change can't alter my setup unnoticed. Each folder keeps its license.
 
-`config/CLAUDE.md` also borrows ideas from [ponytail](https://github.com/DietrichGebert/ponytail) (MIT) and [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
+`config/CLAUDE.md` also borrows ideas from [ponytail](https://github.com/DietrichGebert/ponytail), [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) and [signal-over-slop](https://github.com/vitormanita/signal-over-slop), all MIT.
 
 For code, I use the built-in `/code-review` and `/security-review`.
 
