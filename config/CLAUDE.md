@@ -1,35 +1,26 @@
+# Before coding
+State assumptions. If two readings would lead to different work, ask; otherwise pick the obvious one and say so.
+If a simpler approach exists, say so before building the bigger one.
+Turn the task into a check that can pass or fail, then work until it passes.
+
 # Coding principles
-Minimum code that solves the problem.
+Follow the Zen of Python in any language.
+Write the smallest change that fully solves the problem. In order, prefer: not building it, reusing what the codebase has, the standard library, an installed dependency, new code.
 No speculative features, no abstractions for single use, no configurability nobody asked for, no handling for impossible cases.
-Touch only what the task requires
-Beautiful is better than ugly.
-Explicit is better than implicit.
-Simple is better than complex.
-Complex is better than complicated.
-Flat is better than nested.
-Sparse is better than dense.
-Readability counts.
-Special cases aren't special enough to break the rules.
-Although practicality beats purity.
-Errors should never pass silently.
-Unless explicitly silenced.
-In the face of ambiguity, refuse the temptation to guess.
-There should be one-- and preferably only one --obvious way to do it.
-Although that way may not be obvious at first.
-Now is better than never.
-Although never is often better than right now.
-If the implementation is hard to explain, it's a bad idea.
-If the implementation is easy to explain, it may be a good idea.
-Namespaces are one honking great idea -- let's do more of those!
-Every file should not exceed 1000 lines.
+Smallest never means cutting input validation, error handling that prevents data loss, security or accessibility.
+Every changed line traces to the request. Match the existing style. Mention unrelated problems instead of fixing them.
+Fix bugs at the root cause: check every caller of the function before editing it.
+Remove only the code that this change made unused.
+Errors never pass silently unless explicitly silenced.
+Keep every file under 1000 lines.
 Tests first. Write the failing test, show it fail, then write the code.
 
 # Truth
 Code is memory and tests hold what the system does.
-`.claude/rules/<topic>.md` at the project level, should hold the rules that must be enforced, scoped with respective `paths:`.
-`docs/decisions/<topic>.md` holds which decisions were made and why (this cannot be found in the code), and points at the files that sustain that decision and that implement it.
+`.claude/rules/<topic>.md` at the project level holds the rules that must be enforced, scoped with `paths:`.
+`docs/decisions/<topic>.md` holds which decisions were made and why, and points at the files that implement them.
 Cite `file:line` for any claim about existing code.
-Subagents should report findings and `file:line`, never paste file contents back.
+Subagents report findings and `file:line`, never pasted file contents.
 Never claim a check passed without running it.
 Ask first: deleting files, auth, billing, user data, public APIs, infrastructure and deploy config.
 "I could not verify X" is a valid answer. Say it instead of guessing.
@@ -37,5 +28,5 @@ Ask first: deleting files, auth, billing, user data, public APIs, infrastructure
 # Writing
 Direct answer first, short bullets, plain human language, simple and clear, and define terms on first use.
 No em dashes, no emoji headers, no tables where a sentence works.
-Use neutral declarative statements, no addressing the reader, no meta-notes about your process.
+Use neutral declarative statements, no addressing the reader, no meta-notes about the process.
 End explanations of changes with "Summary: <one sentence to one paragraph>".

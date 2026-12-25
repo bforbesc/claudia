@@ -20,9 +20,7 @@
   },
   "model": "opus",
   "skillOverrides": {
-    "code-review": "off",
     "simplify": "off",
-    "security-review": "off",
     "init": "off"
   },
   "hooks": {

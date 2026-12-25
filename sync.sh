@@ -1,14 +1,13 @@
 #!/bin/sh
 # sync.sh — pull live ~/.claude config into this repo
-# Run this whenever you've changed settings, CLAUDE.md, skills or agents.
+# Run this whenever you've changed settings, CLAUDE.md or skills.
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
 CLAUDE="$HOME/.claude"
 
 # Everything this repo publishes is named here. Nothing outside these lists is
-# copied, so a new skill or agent stays private until you add it.
-SKILLS="agent-developer agent-scaffold freeze-plan humanizer open-pr pay-tech-debt resolve-pr-conflicts review-pr signal-over-slop walkthrough"
-AGENTS="explorer.md code-reviewer.md comment-analyzer.md implementer.md security-scanner.md silent-failure-hunter.md test-writer.md"
+# copied, so a new skill stays private until you add it.
+SKILLS="grilling humanizer signal-over-slop teach unslop"
 # settings.json keeps only plugins from these marketplaces, so a private
 # marketplace never shows up here by name.
 MARKETPLACES="claude-plugins-official openai-codex synced"
@@ -34,22 +33,10 @@ PY
 cp "$CLAUDE/statusline-command.sh"   "$REPO/config/statusline-command.sh"
 
 for skill in $SKILLS; do
-  src="$CLAUDE/skills/$skill/SKILL.md"
-  if [ -f "$src" ]; then
+  # The whole folder travels: licenses, references and scripts belong to the skill.
+  if [ -f "$CLAUDE/skills/$skill/SKILL.md" ]; then
     mkdir -p "$REPO/skills/$skill"
-    cp "$src" "$REPO/skills/$skill/SKILL.md"
-  fi
-  # A skill's SKILL.md may point at files under references/, so those travel too.
-  if [ -d "$CLAUDE/skills/$skill/references" ]; then
-    mkdir -p "$REPO/skills/$skill/references"
-    cp -R "$CLAUDE/skills/$skill/references/." "$REPO/skills/$skill/references/"
-  fi
-done
-
-for agent in $AGENTS; do
-  if [ -f "$CLAUDE/agents/$agent" ]; then
-    mkdir -p "$REPO/agents"
-    cp "$CLAUDE/agents/$agent" "$REPO/agents/$agent"
+    cp -R "$CLAUDE/skills/$skill/." "$REPO/skills/$skill/"
   fi
 done
 
@@ -60,10 +47,6 @@ stale=""
 for tracked in "$REPO"/skills/*/; do
   name=$(basename "$tracked")
   [ -d "$CLAUDE/skills/$name" ] || stale="$stale skills/$name"
-done
-for tracked in "$REPO"/agents/*.md; do
-  name=$(basename "$tracked")
-  [ -f "$CLAUDE/agents/$name" ] || stale="$stale agents/$name"
 done
 
 if [ -n "$stale" ]; then
