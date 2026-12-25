@@ -78,9 +78,9 @@ fi
 
 # The project comes last and is the first thing a narrow terminal drops.
 width=${COLUMNS:-100}
-if [ "$width" -ge 104 ] && [ -n "$project" ]; then
+if [ "$width" -ge 110 ] && [ -n "$project" ]; then
   branch=
-  [ "$width" -ge 130 ] && branch=$(git -C "$dir" --no-optional-locks branch --show-current 2>/dev/null)
+  [ "$width" -ge 135 ] && branch=$(git -C "$dir" --no-optional-locks branch --show-current 2>/dev/null)
   [ "${#branch}" -gt 24 ] && branch="$(printf '%.23s' "$branch")…"
   add "${project}${branch:+ ${dim}${branch}${reset}}"
 fi
